@@ -1,0 +1,3083 @@
+{
+  "_about": "ArcadeFlight's games, emulators and settings. Relative paths start at this file's folder. See README.md.",
+  "settings": {
+    "start_fullscreen": true,
+    "view": "grid",
+    "exit_hold_seconds": 1.5,
+    "check_updates": true,
+    "capture_seconds": 30,
+    "spring_default": 40,
+    "spring_device": "",
+    "spring_delay_seconds": 10,
+    "springs": true,
+    "crt": true
+  },
+  "systems": [
+    {
+      "id": "classics",
+      "name": "Arcade classics",
+      "color": "#d23c3c"
+    },
+    {
+      "id": "flight",
+      "name": "Arcade flight",
+      "color": "#2f6fd6"
+    },
+    {
+      "id": "jets",
+      "name": "Planes",
+      "color": "#1fa37a"
+    },
+    {
+      "id": "space",
+      "name": "Space",
+      "color": "#7a55d9"
+    },
+    {
+      "id": "mecha",
+      "name": "Mechs",
+      "color": "#c9792b"
+    },
+    {
+      "id": "modern",
+      "name": "Modern PC",
+      "color": "#3b8fb0"
+    }
+  ],
+  "emulators": {
+    "mame": {
+      "name": "MAME",
+      "short": "MAME",
+      "url": "https://github.com/mamedev/mame",
+      "exe": "Emulators/MAME/mame.exe",
+      "romdir": [
+        "../../ROMs/mame"
+      ],
+      "rom_ext": [
+        ".zip",
+        ".7z"
+      ],
+      "check_rom": true,
+      "input": "mame",
+      "args": [
+        "{rom}",
+        "-rompath",
+        "{romdirs}",
+        "-skip_gameinfo"
+      ],
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240,
+        "args": [
+          "-video",
+          "opengl"
+        ]
+      }
+    },
+    "supermodel": {
+      "name": "Supermodel",
+      "short": "Supermodel",
+      "url": "https://github.com/trzy/Supermodel",
+      "exe": "Emulators/Supermodel/supermodel.exe",
+      "romdir": [
+        "../../ROMs/model3"
+      ],
+      "check_rom": true,
+      "input": "supermodel",
+      "args": [
+        "{rom_file}",
+        "-fullscreen"
+      ],
+      "ffb_args": [
+        "-force-feedback"
+      ],
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 384
+      }
+    },
+    "duckstation": {
+      "name": "DuckStation",
+      "short": "DuckStation",
+      "url": "https://github.com/stenzek/duckstation",
+      "exe": "Emulators/DuckStation/duckstation-qt-x64-ReleaseLTCG.exe",
+      "romdir": [
+        "../../ROMs/psx"
+      ],
+      "rom_ext": [
+        ".cue",
+        ".chd",
+        ".pbp",
+        ".m3u"
+      ],
+      "check_rom": true,
+      "input": "duckstation",
+      "args": [
+        "-batch",
+        "-fullscreen",
+        "--",
+        "{rom_file}"
+      ],
+      "crt": {
+        "dll": "dxgi.dll",
+        "lines": 240
+      }
+    },
+    "pcsx2": {
+      "name": "PCSX2",
+      "short": "PCSX2",
+      "url": "https://pcsx2.net",
+      "exe": "Emulators/PCSX2/pcsx2-qt.exe",
+      "romdir": [
+        "../../ROMs/ps2"
+      ],
+      "rom_ext": [
+        ".chd",
+        ".iso"
+      ],
+      "check_rom": true,
+      "input": "pcsx2",
+      "args": [
+        "-batch",
+        "-fullscreen",
+        "--",
+        "{rom_file}"
+      ],
+      "crt": {
+        "dll": "dxgi.dll",
+        "lines": 448
+      }
+    },
+    "flycast": {
+      "name": "Flycast",
+      "short": "Flycast",
+      "url": "https://github.com/flyinghead/flycast",
+      "exe": "Emulators/Flycast/flycast.exe",
+      "romdir": [
+        "../../ROMs/dreamcast"
+      ],
+      "rom_ext": [
+        ".chd",
+        ".gdi",
+        ".cue",
+        ".cdi"
+      ],
+      "check_rom": true,
+      "input": "flycast",
+      "args": [
+        "{rom_file}"
+      ],
+      "crt": {
+        "dll": "dxgi.dll",
+        "lines": 480
+      }
+    },
+    "ymir": {
+      "name": "Ymir",
+      "short": "Ymir",
+      "url": "https://github.com/StrikerX3/Ymir",
+      "exe": "Emulators/Ymir/ymir-sdl3.exe",
+      "romdir": [
+        "../../ROMs/saturn"
+      ],
+      "rom_ext": [
+        ".chd",
+        ".cue",
+        ".iso"
+      ],
+      "check_rom": true,
+      "input": "ymir",
+      "args": [
+        "{rom_file}"
+      ],
+      "crt": {
+        "dll": "dxgi.dll",
+        "lines": 240
+      }
+    },
+    "ares": {
+      "name": "ares",
+      "short": "ares",
+      "url": "https://ares-emu.net",
+      "exe": "Emulators/ares/ares.exe",
+      "romdir": [
+        "../../ROMs/nes",
+        "../../ROMs/snes",
+        "../../ROMs/mastersystem",
+        "../../ROMs/megadrive",
+        "../../ROMs/sega32x"
+      ],
+      "rom_ext": [
+        ".zip",
+        ".nes",
+        ".sfc",
+        ".smc",
+        ".sms",
+        ".md",
+        ".32x"
+      ],
+      "check_rom": true,
+      "input": "ares",
+      "args": [
+        "{rom_file}"
+      ],
+      "crt": true
+    },
+    "stella": {
+      "name": "Stella",
+      "short": "Stella",
+      "url": "https://stella-emu.github.io",
+      "exe": "Emulators/Stella/Stella.exe",
+      "romdir": [
+        "../../ROMs/atari2600"
+      ],
+      "rom_ext": [
+        ".zip",
+        ".a26",
+        ".bin"
+      ],
+      "check_rom": true,
+      "input": "stella",
+      "args": [
+        "{rom_file}"
+      ],
+      "crt": true,
+      "keys": {
+        "left": "LEFT",
+        "right": "RIGHT",
+        "up": "UP",
+        "down": "DOWN",
+        "fire": "SPACE",
+        "start": "F1",
+        "coin": "F2"
+      }
+    },
+    "altirra": {
+      "name": "Altirra",
+      "short": "Altirra",
+      "url": "https://www.virtualdub.org/altirra.html",
+      "exe": "Emulators/Altirra/Altirra64.exe",
+      "romdir": [
+        "../../ROMs/atari8bit"
+      ],
+      "rom_ext": [
+        ".zip",
+        ".car",
+        ".bin",
+        ".rom"
+      ],
+      "check_rom": true,
+      "input": "altirra",
+      "args": [
+        "/cart",
+        "{rom_file}"
+      ],
+      "crt": true,
+      "keys": {
+        "left": "LEFT",
+        "right": "RIGHT",
+        "up": "UP",
+        "down": "DOWN",
+        "fire": "LCTRL",
+        "start": "F4",
+        "coin": "F3"
+      }
+    },
+    "dosbox": {
+      "name": "DOSBox Staging",
+      "short": "DOSBox Staging",
+      "url": "https://www.dosbox-staging.org",
+      "exe": "Emulators/DOSBox-Staging/dosbox.exe",
+      "input": "dosbox",
+      "args": [],
+      "crt": true
+    }
+  },
+  "updates": [
+    {
+      "id": "namco22",
+      "name": "namco22-decompile",
+      "repo": "spacestate1/namco22-decompile",
+      "asset": "^windows-release-.*\\.zip$",
+      "dir": "PC/namco22-decompile",
+      "mode": "ask",
+      "exe": "AirCombat22.exe",
+      "keep": [
+        "*.ini",
+        "*.cfg",
+        "*.nv",
+        "*.rec",
+        "*.zip",
+        "*.json",
+        "save/",
+        "saves/",
+        "nvram/",
+        "roms/",
+        "*.log",
+        "*.txt"
+      ]
+    },
+    {
+      "id": "aburner2-port",
+      "name": "After Burner II native",
+      "repo": "duduke/AfterBurner2-Recomp",
+      "asset": "(?i)windows-x64.*UNSIGNED\\.zip$",
+      "dir": "PC/AfterBurner2",
+      "mode": "ask",
+      "exe": "afterburner2.exe",
+      "prerelease": true,
+      "keep": [
+        "*.ini",
+        "*.cfg",
+        "*.nv",
+        "*.rec",
+        "*.zip",
+        "*.json",
+        "save/",
+        "saves/",
+        "nvram/",
+        "roms/",
+        "*.log"
+      ],
+      "needs": [
+        {
+          "from": "ROMs/mame/aburner2.zip",
+          "to": "roms/aburner2.zip"
+        }
+      ]
+    },
+    {
+      "id": "topgun2-port",
+      "name": "Top Gun 2 recompiled",
+      "repo": "TanookiStudios/TopGun2Recomp",
+      "asset": "^TopGun2-Windows\\.zip$",
+      "dir": "PC/TopGun2",
+      "mode": "ask",
+      "exe": "TopGun2.exe",
+      "keep": [
+        "*.ini",
+        "*.cfg",
+        "*.nv",
+        "*.rec",
+        "*.zip",
+        "*.json",
+        "save/",
+        "saves/",
+        "nvram/",
+        "roms/",
+        "*.log",
+        "*.nes"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "aburner2",
+      "title": "After Burner II",
+      "year": 1987,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "aburner2",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "libretro": [
+        "MAME/After Burner II"
+      ],
+      "versions": [
+        {
+          "id": "recomp",
+          "label": "After Burner II native (duduke)",
+          "exe": "PC/AfterBurner2/afterburner2.exe",
+          "args": [],
+          "ffb": "vibration",
+          "url": "https://github.com/duduke/AfterBurner2-Recomp",
+          "source": "aburner2-port",
+          "note": "Preview for Windows. Widescreen; binds sticks, throttles and hats in Settings > Controls.",
+          "roms": [
+            {
+              "file": "roms/aburner2.zip",
+              "what": "After Burner II (MAME set)"
+            }
+          ],
+          "fill": true
+        },
+        {
+          "id": "saturn",
+          "label": "Sega Ages, Saturn (Japan)",
+          "emulator": "ymir",
+          "rom": "Sega Ages - After Burner II (Japan)",
+          "axes": [
+            "x",
+            "y",
+            "throttle"
+          ],
+          "ffb": "none",
+          "opts": {
+            "controller": "MissionStick"
+          },
+          "note": "Sega's 1996 home version, close to the arcade. Stick and throttle come as a Mission Stick."
+        },
+        {
+          "id": "md",
+          "label": "Mega Drive",
+          "emulator": "ares",
+          "rom": "After Burner II (USA, Europe)",
+          "romdir": "../../ROMs/megadrive",
+          "opts": {
+            "system": "Mega Drive"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        },
+        {
+          "id": "sms",
+          "label": "Master System",
+          "emulator": "ares",
+          "rom": "After Burner (World)",
+          "romdir": "../../ROMs/mastersystem",
+          "opts": {
+            "system": "Master System"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sharrier",
+      "title": "Space Harrier",
+      "year": 1985,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "sharrier",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "MAME/Space Harrier (Rev A, 8751 315-5163A)",
+        "MAME/Space Harrier"
+      ],
+      "versions": [
+        {
+          "id": "sms",
+          "label": "Master System",
+          "emulator": "ares",
+          "rom": "Space Harrier (Japan, USA) (En)",
+          "romdir": "../../ROMs/mastersystem",
+          "opts": {
+            "system": "Master System"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "starwars",
+      "title": "Star Wars",
+      "year": 1983,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "starwars",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "MAME/Star Wars (set 1)",
+        "MAME/Star Wars (rev 2)"
+      ],
+      "note": "A yoke in the cabinet: a stick flies it the same way.",
+      "versions": [
+        {
+          "id": "native",
+          "label": "Star Wars native (darkuni)",
+          "exe": "PC/StarWars/starwars.exe",
+          "args": [],
+          "ffb": "none",
+          "url": "https://github.com/darkuni/starwars-arcade-recomp",
+          "note": "The board rebuilt as a PC program, with its glowing vector lines. Your stick comes to it as a gamepad.",
+          "roms": [
+            {
+              "file": "starwars.zip",
+              "what": "Star Wars (MAME set)"
+            }
+          ],
+          "pad": {},
+          "fill": true,
+          "crt": false,
+          "axes": [
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "crt": false
+    },
+    {
+      "id": "starblad",
+      "title": "Starblade",
+      "year": 1991,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "starblad",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "MAME/Starblade (ST2, World)",
+        "MAME/Starblade"
+      ],
+      "versions": [
+        {
+          "id": "native",
+          "label": "Starblade native (Polygonizer)",
+          "exe": "PC/Starblade/Starblade.exe",
+          "args": [
+            "extracted",
+            "--fullscreen"
+          ],
+          "ffb": "none",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "pad": {},
+          "crt": {
+            "dll": "opengl32.dll",
+            "lines": 480
+          },
+          "url": "https://github.com/LuKa-86/polygonizer-arcade-lan",
+          "note": "Built on this PC from your ROMs. Your stick comes to it as a gamepad.",
+          "roms": [
+            {
+              "file": "roms/starblad.zip",
+              "what": "Starblade (MAME set)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gloc",
+      "title": "G-LOC: Air Battle",
+      "year": 1990,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "gloc",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "libretro": [
+        "MAME/G-LOC Air Battle (World)"
+      ],
+      "versions": [
+        {
+          "id": "r360",
+          "label": "R360 cabinet (MAME)",
+          "emulator": "mame",
+          "rom": "glocr360",
+          "romset": "gloc",
+          "ffb": "none",
+          "axes": [
+            "x",
+            "y",
+            "throttle"
+          ],
+          "note": "The version for Sega's R360, the cabinet that turned all the way over."
+        },
+        {
+          "id": "md",
+          "label": "Mega Drive",
+          "emulator": "ares",
+          "rom": "G-LOC - Air Battle (World)",
+          "romdir": "../../ROMs/megadrive",
+          "opts": {
+            "system": "Mega Drive"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        },
+        {
+          "id": "sms",
+          "label": "Master System",
+          "emulator": "ares",
+          "rom": "G-LOC - Air Battle (Europe, Brazil) (En)",
+          "romdir": "../../ROMs/mastersystem",
+          "opts": {
+            "system": "Master System"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "galaga",
+      "title": "Galaga",
+      "year": 1981,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "galaga",
+      "ffb": "none",
+      "libretro": [
+        "MAME/Galaga (Namco rev. B)"
+      ]
+    },
+    {
+      "id": "xevious",
+      "title": "Xevious",
+      "year": 1982,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "xevious",
+      "ffb": "none",
+      "libretro": [
+        "MAME/Xevious (Namco)"
+      ]
+    },
+    {
+      "id": "gyruss",
+      "title": "Gyruss",
+      "year": 1983,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "gyruss",
+      "ffb": "none",
+      "libretro": [
+        "MAME/Gyruss"
+      ]
+    },
+    {
+      "id": "zaxxon",
+      "title": "Zaxxon",
+      "year": 1982,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "zaxxon",
+      "ffb": "none",
+      "libretro": [
+        "MAME/Zaxxon (set 1, rev D)"
+      ]
+    },
+    {
+      "id": "1942",
+      "title": "1942",
+      "year": 1984,
+      "system": "classics",
+      "emulator": "mame",
+      "rom": "1942",
+      "ffb": "none",
+      "libretro": [
+        "MAME/1942 (Revision B)"
+      ]
+    },
+    {
+      "id": "gforce2",
+      "title": "Galaxy Force II",
+      "year": 1988,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "gforce2",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "libretro": [
+        "MAME/Galaxy Force 2"
+      ],
+      "versions": [
+        {
+          "id": "md",
+          "label": "Mega Drive",
+          "emulator": "ares",
+          "rom": "Galaxy Force II (USA, Europe) (Rev B)",
+          "romdir": "../../ROMs/megadrive",
+          "opts": {
+            "system": "Mega Drive"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        },
+        {
+          "id": "sms",
+          "label": "Master System",
+          "emulator": "ares",
+          "rom": "Galaxy Force (USA)",
+          "romdir": "../../ROMs/mastersystem",
+          "opts": {
+            "system": "Master System"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thndrbld",
+      "title": "Thunder Blade",
+      "year": 1987,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "thndrbld",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "libretro": [
+        "MAME/Thunder Blade (upright, FD1094 317-0056)"
+      ],
+      "versions": [
+        {
+          "id": "md",
+          "label": "Super Thunder Blade, Mega Drive",
+          "emulator": "ares",
+          "rom": "Super Thunder Blade (World)",
+          "romdir": "../../ROMs/megadrive",
+          "opts": {
+            "system": "Mega Drive"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          },
+          "note": "Sega's own follow-up for the Mega Drive."
+        },
+        {
+          "id": "sms",
+          "label": "Master System",
+          "emulator": "ares",
+          "rom": "Thunder Blade (USA, Europe, Brazil) (En)",
+          "romdir": "../../ROMs/mastersystem",
+          "opts": {
+            "system": "Master System"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "airco22b",
+      "title": "Air Combat 22",
+      "year": 1995,
+      "system": "flight",
+      "emulator": null,
+      "ffb": "none",
+      "libretro": [
+        "MAME/Air Combat 22 (Rev. ACS1 Ver.B, Japan)"
+      ],
+      "note": "Decompiled. Its stick and buttons: Esc > Controls in the game.",
+      "exe": "PC/namco22-decompile/AirCombat22.exe",
+      "args": [
+        "--fullscreen"
+      ],
+      "version_label": "namco22-decompile (spacestate1)",
+      "url": "https://github.com/spacestate1/namco22-decompile",
+      "source": "namco22",
+      "roms": [
+        {
+          "file": "roms/airco22b.zip",
+          "what": "Air Combat 22 (MAME set)"
+        }
+      ],
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ]
+    },
+    {
+      "id": "swtrilgy",
+      "title": "Star Wars Trilogy Arcade",
+      "year": 1998,
+      "system": "flight",
+      "emulator": "supermodel",
+      "rom": "swtrilgy",
+      "ffb": "native",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "versions": [
+        {
+          "id": "native",
+          "label": "Star Wars Trilogy native (snicolast)",
+          "exe": "PC/StarWarsTrilogy/StarWarsTrilogy.exe",
+          "args": [
+            "--no-menu"
+          ],
+          "ffb": "vibration",
+          "url": "https://github.com/snicolast/StarWarsTrilogyNative",
+          "note": "Built on this PC from your ROM. Widescreen; takes flight sticks itself. F11: full screen.",
+          "roms": [
+            {
+              "file": "swtrilgy.zip|../../ROMs/model3/swtrilgy.zip",
+              "what": "Star Wars Trilogy Arcade (MAME set)"
+            }
+          ],
+          "axes": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steeltal",
+      "title": "Steel Talons",
+      "year": 1991,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "steeltal",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "MAME/Steel Talons (rev 2)"
+      ],
+      "note": "A helicopter: stick, collective (your throttle) and rudder."
+    },
+    {
+      "id": "jedi",
+      "title": "Return of the Jedi",
+      "year": 1984,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "jedi",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "MAME/Return of the Jedi"
+      ]
+    },
+    {
+      "id": "hydra",
+      "title": "Hydra",
+      "year": 1990,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "hydra",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "libretro": [
+        "MAME/Hydra"
+      ],
+      "note": "The throttle is the cabinet's pedal."
+    },
+    {
+      "id": "redbaron",
+      "title": "Red Baron",
+      "year": 1981,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "redbaron",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "MAME/Red Baron (Revised Hardware)",
+        "MAME/Red Baron"
+      ],
+      "crt": false
+    },
+    {
+      "id": "blaster",
+      "title": "Blaster",
+      "year": 1983,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "blaster",
+      "ffb": "none",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "MAME/Blaster"
+      ]
+    },
+    {
+      "id": "wingwar",
+      "title": "Wing War",
+      "year": 1994,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "wingwar",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "libretro": [
+        "MAME/Wing War (World)"
+      ],
+      "note": "Sega Model 1. Also needs the sets model1io2, m1comm and hd44780.",
+      "ffb": "none"
+    },
+    {
+      "id": "swa",
+      "title": "Star Wars Arcade",
+      "year": 1993,
+      "system": "flight",
+      "emulator": "mame",
+      "rom": "swa",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "MAME/Star Wars Arcade (US)",
+        "Sega_-_32X/Star Wars Arcade (USA)"
+      ],
+      "note": "Sega Model 1. Also needs the set model1io.",
+      "versions": [
+        {
+          "id": "s32x",
+          "label": "32X",
+          "emulator": "ares",
+          "rom": "Star Wars Arcade (USA)",
+          "romdir": "../../ROMs/sega32x",
+          "opts": {
+            "system": "Mega 32X"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          },
+          "note": "Sega's own home version, from a year later."
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "ac2",
+      "title": "Ace Combat 2",
+      "year": 1997,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation/Ace Combat 2 (USA)"
+      ],
+      "note": "Rebuilt from the PlayStation game. Your stick comes to it as a gamepad.",
+      "emulator": null,
+      "exe": "PC/AceCombat2/Ace_Combat_2_Recompiled.exe",
+      "args": [
+        "--no-launcher",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/Ace Combat 2 (USA)/Ace Combat 2 (USA).cue"
+      ],
+      "version_label": "Ace Combat 2 recompiled (omegakatana92)",
+      "url": "https://github.com/omegakatana92/AceCombat2Recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/psx/Ace Combat 2 (USA)/Ace Combat 2 (USA).cue",
+          "what": "your disc as .bin and .cue"
+        }
+      ],
+      "versions": [
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "Ace Combat 2 (USA)",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "ac3",
+      "title": "Ace Combat 3: Electrosphere",
+      "year": 1999,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation/Ace Combat 3 - Electrosphere (USA)"
+      ],
+      "default": "japan",
+      "note": "The short USA version, rebuilt as a PC program. Your stick comes to it as a gamepad.",
+      "emulator": null,
+      "exe": "PC/AceCombat3/build-release/Ace_Combat_3__Electrosphere__USA__Recompiled.exe",
+      "args": [
+        "--no-launcher",
+        "--bios",
+        "{launcher_dir}/ROMs/bios/scph1001.bin",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/Ace Combat 3 - Electrosphere (USA)/Ace Combat 3 - Electrosphere (USA).cue"
+      ],
+      "version_label": "Ace Combat 3 recompiled (alexbeavs)",
+      "url": "https://github.com/alexbeavs-ps1-ports/ace-combat-3-electrosphere-usa-recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../../ROMs/psx/Ace Combat 3 - Electrosphere (USA)/Ace Combat 3 - Electrosphere (USA).cue",
+          "what": "your disc as .bin and .cue"
+        },
+        {
+          "file": "../../../ROMs/bios/scph1001.bin",
+          "what": "PlayStation BIOS SCPH-1001"
+        }
+      ],
+      "versions": [
+        {
+          "id": "japan",
+          "label": "Full version in English (DuckStation)",
+          "emulator": "duckstation",
+          "rom": "Ace Combat 3 - Electrosphere (Japan)*",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "note": "The full Japanese game with its story, in English by Load Word Team. Two discs: DuckStation's menu changes them.",
+          "ffb": "none"
+        },
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "Ace Combat 3 - Electrosphere (USA)",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "wingover",
+      "title": "Wing Over",
+      "year": 1997,
+      "system": "jets",
+      "emulator": "duckstation",
+      "rom": "Wing Over (Europe)",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "pad": {
+        "stick": "ld"
+      },
+      "opts": {
+        "controller": "AnalogController"
+      },
+      "libretro": [
+        "Sony_-_PlayStation/Wing Over (Europe)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "gpolice",
+      "title": "G-Police",
+      "year": 1997,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation/G-Police (USA) (Disc 1)"
+      ],
+      "note": "Two discs. The second one's missions: start them in DuckStation, or from the port's own launcher.",
+      "emulator": null,
+      "exe": "PC/GPolice/build-release/G_Police_Recompiled.exe",
+      "args": [
+        "--no-launcher",
+        "--bios",
+        "{launcher_dir}/ROMs/bios/scph1001.bin",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/G-Police (USA) (Disc 1)/G-Police (USA) (Disc 1).cue"
+      ],
+      "version_label": "G-Police recompiled (alexbeavs)",
+      "url": "https://github.com/alexbeavs-ps1-ports/g-police-recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../../ROMs/psx/G-Police (USA) (Disc 1)/G-Police (USA) (Disc 1).cue",
+          "what": "your disc as .bin and .cue"
+        },
+        {
+          "file": "../../../ROMs/bios/scph1001.bin",
+          "what": "PlayStation BIOS SCPH-1001"
+        }
+      ],
+      "versions": [
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "G-Police (USA)*",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "aerowings",
+      "title": "AeroWings",
+      "year": 1999,
+      "system": "jets",
+      "emulator": "flycast",
+      "rom": "AeroWings (USA)",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sega_-_Dreamcast/AeroWings (USA)"
+      ],
+      "note": "Aerobatics with the Blue Impulse team: the English version of Japan's Aero Dancing.",
+      "ffb": "none"
+    },
+    {
+      "id": "wingarms",
+      "title": "Wing Arms",
+      "year": 1995,
+      "system": "jets",
+      "emulator": "ymir",
+      "rom": "Wing Arms*",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "opts": {
+        "controller": "MissionStick"
+      },
+      "libretro": [
+        "Sega_-_Saturn/Wing Arms (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "pilotwings",
+      "title": "Pilotwings",
+      "year": 1991,
+      "system": "jets",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      },
+      "libretro": [
+        "Nintendo_-_Super_Nintendo_Entertainment_System/Pilotwings (USA)"
+      ],
+      "note": "Early preview of the port.",
+      "emulator": null,
+      "exe": "PC/Pilotwings/PilotwingsSNESRecomp.exe",
+      "args": [
+        "../../ROMs/snes/Pilotwings (USA).sfc"
+      ],
+      "version_label": "Pilotwings recompiled (Zaxaerith)",
+      "url": "https://github.com/Zaxaerith/PilotwingsRecomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240,
+        "env": {
+          "SDL_RENDER_DRIVER": "opengl"
+        }
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/snes/Pilotwings (USA).sfc",
+          "what": "Pilotwings (USA)"
+        }
+      ],
+      "versions": [
+        {
+          "id": "ares",
+          "label": "ares (SNES)",
+          "emulator": "ares",
+          "rom": "Pilotwings (USA)",
+          "romdir": "../../ROMs/snes",
+          "opts": {
+            "system": "Super Famicom"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "unsquadron",
+      "title": "U.N. Squadron",
+      "year": 1991,
+      "system": "jets",
+      "libretro": [
+        "Nintendo_-_Super_Nintendo_Entertainment_System/U.N. Squadron (USA)"
+      ],
+      "emulator": "ares",
+      "rom": "U.N. Squadron (USA)",
+      "romdir": "../../ROMs/snes",
+      "opts": {
+        "system": "Super Famicom"
+      },
+      "axes": null,
+      "ffb": "none",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      }
+    },
+    {
+      "id": "topgun",
+      "title": "Top Gun",
+      "year": 1987,
+      "system": "jets",
+      "libretro": [
+        "Nintendo_-_Nintendo_Entertainment_System/Top Gun (USA) (Rev 1)",
+        "Nintendo_-_Nintendo_Entertainment_System/Top Gun (USA)"
+      ],
+      "emulator": "ares",
+      "rom": "Top Gun (USA) (Rev 1)",
+      "romdir": "../../ROMs/nes",
+      "opts": {
+        "system": "Famicom"
+      },
+      "axes": null,
+      "ffb": "none",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      }
+    },
+    {
+      "id": "topgun2",
+      "title": "Top Gun: The Second Mission",
+      "year": 1990,
+      "system": "jets",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      },
+      "source": "topgun2-port",
+      "libretro": [
+        "Nintendo_-_Nintendo_Entertainment_System/Top Gun - The Second Mission (USA)"
+      ],
+      "emulator": null,
+      "exe": "PC/TopGun2/TopGun2.exe",
+      "args": [
+        "../../ROMs/nes/Top Gun - The Second Mission (USA).nes"
+      ],
+      "version_label": "Top Gun 2 recompiled (TanookiStudios)",
+      "url": "https://github.com/TanookiStudios/TopGun2Recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240,
+        "env": {
+          "SDL_RENDER_DRIVER": "opengl"
+        }
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/nes/Top Gun - The Second Mission (USA).nes",
+          "what": "Top Gun: The Second Mission (USA)"
+        }
+      ],
+      "versions": [
+        {
+          "id": "ares",
+          "label": "ares (NES)",
+          "emulator": "ares",
+          "rom": "Top Gun - The Second Mission (USA)",
+          "romdir": "../../ROMs/nes",
+          "opts": {
+            "system": "Famicom"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "f15nes",
+      "title": "F-15 Strike Eagle (NES)",
+      "year": 1992,
+      "system": "jets",
+      "libretro": [
+        "Nintendo_-_Nintendo_Entertainment_System/F-15 Strike Eagle (USA)"
+      ],
+      "emulator": "ares",
+      "rom": "F-15 Strike Eagle (USA)",
+      "romdir": "../../ROMs/nes",
+      "opts": {
+        "system": "Famicom"
+      },
+      "axes": null,
+      "ffb": "none",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      }
+    },
+    {
+      "id": "f15se2",
+      "title": "F-15 Strike Eagle II",
+      "year": 1989,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y",
+        "throttle"
+      ],
+      "libretro": [
+        "DOS/F-15 Strike Eagle II (Deluxe Edition)"
+      ],
+      "note": "Built on this PC from the project's source; it plays your DOS files.",
+      "emulator": null,
+      "exe": "PC/F15StrikeEagle2/f15se2-ex.exe",
+      "args": [
+        "--game",
+        "{launcher_dir}/ROMs/dos/F15SE2/F15"
+      ],
+      "version_label": "F-15 II source port (neuviemeporte)",
+      "url": "https://github.com/neuviemeporte/f15se2-ex",
+      "fill": true,
+      "roms": [
+        {
+          "file": "../../ROMs/dos/F15SE2/F15/F15.COM",
+          "what": "the DOS game's files"
+        }
+      ],
+      "versions": [
+        {
+          "id": "dos",
+          "label": "DOS original (DOSBox Staging)",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "emulator": "dosbox",
+          "opts": {
+            "dir": "F15SE2",
+            "machine": "svga_s3",
+            "cycles": 6000,
+            "memory": 16,
+            "run": [
+              "cd f15",
+              "cls",
+              "f15 /AA /D3 /GM /NJ"
+            ],
+            "run_stick": [
+              "cd f15",
+              "cls",
+              "f15 /AA /D3 /GM /J"
+            ]
+          },
+          "roms": [
+            {
+              "file": "../../ROMs/dos/F15SE2/F15/F15.COM",
+              "name": "the installed game from eXoDOS"
+            }
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "f19",
+      "title": "F-19 Stealth Fighter",
+      "year": 1988,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/F-19 Stealth Fighter"
+      ],
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "F19",
+        "machine": "svga_s3",
+        "cycles": 8000,
+        "memory": 16,
+        "run": [
+          "cd f19",
+          "cls",
+          "f19 /AA /D2 /GM /NJ"
+        ],
+        "run_stick": [
+          "cd f19",
+          "cls",
+          "f19 /AA /D2 /GM /J"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/F19/F19/F19.COM",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "birdsofprey",
+      "title": "Birds of Prey",
+      "year": 1992,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Birds of Prey"
+      ],
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "BirdsOfPrey",
+        "machine": "svga_s3",
+        "cycles": 12000,
+        "memory": 16,
+        "run": [
+          "cls",
+          "birds /smj"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/BirdsOfPrey/BIRDS.EXE",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "falcon",
+      "title": "Falcon",
+      "year": 1987,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Falcon"
+      ],
+      "note": "The Tandy version, in 16 colours.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "Falcon",
+        "machine": "tandy",
+        "cycles": 900,
+        "memory": 8,
+        "run": [
+          "cd tandy",
+          "cls",
+          "tfalcon"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/Falcon/Tandy/TFALCON.EXE",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "finesthour",
+      "title": "Their Finest Hour",
+      "year": 1989,
+      "system": "jets",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Their Finest Hour The Battle of Britain"
+      ],
+      "note": "With a stick, the game may ask you to centre it and move it to two corners first.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "TheirFinestHour",
+        "machine": "svga_s3",
+        "cycles": 8000,
+        "memory": 16,
+        "run": [
+          "cd bob",
+          "cls",
+          "autotype -w 2 -p 1 v",
+          "bob"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/TheirFinestHour/BOB/BOB.EXE",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "wingsoffury",
+      "title": "Wings of Fury",
+      "year": 1989,
+      "system": "jets",
+      "setup": {
+        "best": "single stick"
+      },
+      "libretro": [
+        "DOS/Wings of Fury"
+      ],
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "WingsOfFury",
+        "machine": "tandy",
+        "cycles": 1000,
+        "memory": 16,
+        "run": [
+          "cls",
+          "woft"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/WingsOfFury/WOFT.EXE",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "axelay",
+      "title": "Axelay",
+      "year": 1992,
+      "system": "space",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      },
+      "libretro": [
+        "Nintendo_-_Super_Nintendo_Entertainment_System/Axelay (USA)"
+      ],
+      "multiplayer": {
+        "local": "2-player co-op"
+      },
+      "emulator": null,
+      "exe": "PC/Axelay/game/axelay.exe",
+      "args": [
+        "game.rom"
+      ],
+      "version_label": "Axelay recompiled, with co-op (Rayko556)",
+      "url": "https://github.com/Rayko556/Axelay-RECOMP_CO-OP",
+      "pad": {},
+      "fill": true,
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240,
+        "env": {
+          "SDL_RENDER_DRIVER": "opengl"
+        }
+      },
+      "roms": [
+        {
+          "file": "game.rom",
+          "what": "Axelay (USA), which its setup copies here"
+        }
+      ],
+      "versions": [
+        {
+          "id": "ares",
+          "label": "ares (SNES)",
+          "emulator": "ares",
+          "rom": "Axelay (USA)",
+          "romdir": "../../ROMs/snes",
+          "opts": {
+            "system": "Super Famicom"
+          },
+          "axes": null,
+          "ffb": "none",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          }
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "sharrier2",
+      "title": "Space Harrier II",
+      "year": 1988,
+      "system": "space",
+      "libretro": [
+        "Sega_-_Mega_Drive_-_Genesis/Space Harrier II (World)"
+      ],
+      "emulator": "ares",
+      "rom": "Space Harrier II (World)",
+      "romdir": "../../ROMs/megadrive",
+      "opts": {
+        "system": "Mega Drive"
+      },
+      "axes": null,
+      "ffb": "none",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      }
+    },
+    {
+      "id": "colonywars",
+      "title": "Colony Wars",
+      "year": 1997,
+      "system": "space",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation/Colony Wars (USA) (Disc 1)"
+      ],
+      "emulator": null,
+      "exe": "PC/ColonyWars/build-release/Colony_Wars_Recompiled.exe",
+      "args": [
+        "--no-launcher",
+        "--bios",
+        "{launcher_dir}/ROMs/bios/scph1001.bin",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/Colony Wars (USA) (Disc 1)/Colony Wars (USA) (Disc 1).cue"
+      ],
+      "version_label": "Colony Wars recompiled (alexbeavs)",
+      "url": "https://github.com/alexbeavs-ps1-ports/colony-wars-recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../../ROMs/psx/Colony Wars (USA) (Disc 1)/Colony Wars (USA) (Disc 1).cue",
+          "what": "your disc as .bin and .cue"
+        },
+        {
+          "file": "../../../ROMs/bios/scph1001.bin",
+          "what": "PlayStation BIOS SCPH-1001"
+        }
+      ],
+      "versions": [
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "Colony Wars (USA)*",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "colonywarsv",
+      "title": "Colony Wars: Vengeance",
+      "year": 1998,
+      "system": "space",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation/Colony Wars - Vengeance (USA)"
+      ],
+      "emulator": null,
+      "exe": "PC/ColonyWarsVengeance/build-release/colony_wars_vengeance.exe",
+      "args": [
+        "--no-launcher",
+        "--bios",
+        "{launcher_dir}/ROMs/bios/scph1001.bin",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/Colony Wars - Vengeance (USA)/Colony Wars - Vengeance (USA).cue"
+      ],
+      "version_label": "Colony Wars: Vengeance recompiled (alexbeavs)",
+      "url": "https://github.com/alexbeavs-ps1-ports/colony-wars-vengeance-recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../../ROMs/psx/Colony Wars - Vengeance (USA)/Colony Wars - Vengeance (USA).cue",
+          "what": "your disc as .bin and .cue"
+        },
+        {
+          "file": "../../../ROMs/bios/scph1001.bin",
+          "what": "PlayStation BIOS SCPH-1001"
+        }
+      ],
+      "versions": [
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "Colony Wars - Vengeance (USA)",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "redsun",
+      "title": "Colony Wars: Red Sun",
+      "year": 2000,
+      "system": "space",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation/Colony Wars - Red Sun (USA)"
+      ],
+      "emulator": null,
+      "exe": "PC/ColonyWarsRedSun/build-release/Colony_Wars_Red_Sun.exe",
+      "args": [
+        "--no-launcher",
+        "--bios",
+        "{launcher_dir}/ROMs/bios/scph1001.bin",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/Colony Wars - Red Sun (USA)/Colony Wars - Red Sun (USA).cue"
+      ],
+      "version_label": "Colony Wars: Red Sun recompiled (alexbeavs)",
+      "url": "https://github.com/alexbeavs-ps1-ports/colony-wars-red-sun-recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../../ROMs/psx/Colony Wars - Red Sun (USA)/Colony Wars - Red Sun (USA).cue",
+          "what": "your disc as .bin and .cue"
+        },
+        {
+          "file": "../../../ROMs/bios/scph1001.bin",
+          "what": "PlayStation BIOS SCPH-1001"
+        }
+      ],
+      "versions": [
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "Colony Wars - Red Sun (USA)",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "starixiom",
+      "title": "Star Ixiom",
+      "year": 1999,
+      "system": "space",
+      "emulator": "duckstation",
+      "rom": "Star Ixiom*",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "opts": {
+        "controller": "AnalogJoystick"
+      },
+      "libretro": [
+        "Sony_-_PlayStation/Star Ixiom (Europe)"
+      ],
+      "note": "Takes Sony's Analog Joystick, the PlayStation's flight stick: that is what yours comes as.",
+      "ffb": "none"
+    },
+    {
+      "id": "starlancer",
+      "title": "StarLancer",
+      "year": 2000,
+      "system": "space",
+      "emulator": "flycast",
+      "rom": "StarLancer (USA)",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sega_-_Dreamcast/StarLancer (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "solaris",
+      "title": "Solaris",
+      "year": 1986,
+      "system": "space",
+      "emulator": "stella",
+      "rom": "Solaris (USA)",
+      "setup": {
+        "best": "single stick"
+      },
+      "libretro": [
+        "Atari_-_2600/Solaris (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "a26encounter",
+      "title": "Encounter at L-5",
+      "year": 1982,
+      "system": "space",
+      "emulator": "stella",
+      "rom": "Encounter at L-5 (USA)",
+      "setup": {
+        "best": "single stick"
+      },
+      "libretro": [
+        "Atari_-_2600/Encounter at L-5 (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "a26asteroids",
+      "title": "Asteroids (Atari 2600)",
+      "year": 1981,
+      "system": "space",
+      "emulator": "stella",
+      "rom": "Asteroids (Japan, USA) (En)",
+      "setup": {
+        "best": "single stick"
+      },
+      "libretro": [
+        "Atari_-_2600/Asteroids (Japan, USA) (En)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "a26battlezone",
+      "title": "Battlezone (Atari 2600)",
+      "year": 1983,
+      "system": "mecha",
+      "emulator": "stella",
+      "rom": "Battlezone (Japan, USA) (En)",
+      "setup": {
+        "best": "single stick"
+      },
+      "libretro": [
+        "Atari_-_2600/Battlezone (Japan, USA) (En)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "starraiders2",
+      "title": "Star Raiders II",
+      "year": 1986,
+      "system": "space",
+      "emulator": "altirra",
+      "rom": "Star Raiders II (USA, Europe)",
+      "args": [
+        "/hardware:xegs",
+        "/cartmapper",
+        "12",
+        "/cart",
+        "{rom_file}"
+      ],
+      "setup": {
+        "best": "single stick"
+      },
+      "libretro": [
+        "Atari_-_8-bit/Star Raiders II (USA, Europe)"
+      ],
+      "note": "Start is the F4 key and Select is F3.",
+      "ffb": "none"
+    },
+    {
+      "id": "tiefighter",
+      "title": "Star Wars: TIE Fighter",
+      "year": 1994,
+      "system": "space",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Star Wars TIE Fighter (Collector's CD-ROM)"
+      ],
+      "note": "From eXoDOS: start it there once, then copy its folder to ROMs/dos.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "SWTieCD",
+        "machine": "svga_s3",
+        "cycles": 25000,
+        "memory": 64,
+        "run": [
+          "imgmount d \"../../ROMs/dos/SWTieCD/cd/SWTIECD.cue\" -t cdrom",
+          "cd TIECD",
+          "cls",
+          "TIE"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/SWTieCD/TIECD/TIE.EXE",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "xwing",
+      "title": "Star Wars: X-Wing",
+      "year": 1993,
+      "system": "space",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Star Wars X-Wing (Collector's CD-ROM)"
+      ],
+      "note": "From eXoDOS: start it there once, then copy its folder to ROMs/dos.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "SWXWCD",
+        "machine": "svga_s3",
+        "cycles": 15000,
+        "memory": 64,
+        "run": [
+          "imgmount d \"../../ROMs/dos/SWXWCD/cd/SWXWCD.cue\" -t cdrom",
+          "cd XWINGCD",
+          "cls",
+          "call XWINGCD"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/SWXWCD/XWINGCD/XWINGCD.BAT",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "wc3",
+      "title": "Wing Commander III",
+      "year": 1994,
+      "system": "space",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Wing Commander III Heart of the Tiger"
+      ],
+      "note": "Ctrl+F4 changes the CD when it asks. From eXoDOS: start it there once, then copy its folder to ROMs/dos.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "WC3HotT",
+        "machine": "svga_s3",
+        "cycles": 30000,
+        "memory": 64,
+        "run": [
+          "imgmount d \"../../ROMs/dos/WC3HotT/cd/cd1.iso\" \"../../ROMs/dos/WC3HotT/cd/cd2.iso\" \"../../ROMs/dos/WC3HotT/cd/cd3.iso\" \"../../ROMs/dos/WC3HotT/cd/cd4.iso\" -t cdrom",
+          "cd WC3",
+          "d:",
+          "cls",
+          "wc3"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/WC3HotT/WC3/WC3.CFG",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "wc4",
+      "title": "Wing Commander IV",
+      "year": 1996,
+      "system": "space",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Wing Commander IV The Price of Freedom"
+      ],
+      "note": "Ctrl+F4 changes the CD when it asks. From eXoDOS: start it there once, then copy its folder to ROMs/dos.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "WC4PoF",
+        "machine": "svga_s3",
+        "cycles": 30000,
+        "memory": 64,
+        "run": [
+          "imgmount d \"../../ROMs/dos/WC4PoF/CD/cd1.iso\" \"../../ROMs/dos/WC4PoF/CD/cd2.iso\" \"../../ROMs/dos/WC4PoF/CD/cd3.iso\" \"../../ROMs/dos/WC4PoF/CD/cd4.iso\" \"../../ROMs/dos/WC4PoF/CD/cd5.iso\" \"../../ROMs/dos/WC4PoF/CD/cd6.iso\" -t cdrom",
+          "cd wc4",
+          "cls",
+          "wc4"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/WC4PoF/WC4/run.bat",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "privateer",
+      "title": "Wing Commander: Privateer",
+      "year": 1993,
+      "system": "space",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Wing Commander Privateer (CD-ROM)"
+      ],
+      "note": "Choose Righteous Fire under Menu > Version to play the expansion.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "WCPriv",
+        "machine": "svga_s3",
+        "cycles": 30000,
+        "memory": 16,
+        "run": [
+          "imgmount d \"../../ROMs/dos/WCPriv/cd/Wing Commander Privateer 1 (1995).iso\" -t cdrom",
+          "cd priv",
+          "cls",
+          "priv"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/WCPriv/PRIV/PRIV.EXE",
+          "name": "the installed game from eXoDOS"
+        },
+        {
+          "file": "../../ROMs/dos/WCPriv/cd/Wing Commander Privateer 1 (1995).iso",
+          "what": "Privateer CD"
+        }
+      ],
+      "versions": [
+        {
+          "id": "rf",
+          "label": "Righteous Fire (DOSBox Staging)",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "emulator": "dosbox",
+          "opts": {
+            "dir": "WCPriv",
+            "machine": "svga_s3",
+            "cycles": 30000,
+            "memory": 16,
+            "run": [
+              "imgmount d \"../../ROMs/dos/WCPriv/cd/Wing Commander Privateer 1 (1995).iso\" -t cdrom",
+              "cd priv",
+              "cls",
+              "priv r"
+            ]
+          },
+          "roms": [
+            {
+              "file": "../../ROMs/dos/WCPriv/PRIV/PRIV.EXE",
+              "name": "the installed game from eXoDOS"
+            },
+            {
+              "file": "../../ROMs/dos/WCPriv/cd/Wing Commander Privateer 1 (1995).iso",
+              "what": "Privateer CD"
+            }
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "ffe",
+      "title": "Frontier: First Encounters",
+      "year": 1995,
+      "system": "space",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/Frontier_ First Encounters"
+      ],
+      "note": "From eXoDOS: start it there once, then copy its folder to ROMs/dos.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "frontier",
+        "machine": "svga_s3",
+        "cycles": 30000,
+        "memory": 32,
+        "run": [
+          "imgmount d \"../../ROMs/dos/frontier/cd/ELITE3_FIRST_ENCOUNTERS.ISO\" -t cdrom",
+          "cls",
+          "firstenc"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/frontier/FIRSTENC.EXE",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "mechwarrior2",
+      "title": "MechWarrior 2",
+      "year": 1995,
+      "system": "mecha",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "libretro": [
+        "DOS/MechWarrior 2 (Limited Edition)"
+      ],
+      "note": "From eXoDOS: start it there once, then copy its folder to ROMs/dos.",
+      "emulator": "dosbox",
+      "opts": {
+        "dir": "MechW2",
+        "machine": "svga_s3",
+        "cycles": 130000,
+        "memory": 64,
+        "run": [
+          "imgmount d \"../../ROMs/dos/MechW2/cd/MECH2.CUE\" -t cdrom",
+          "cd MECH2",
+          "cls",
+          "MECH2"
+        ]
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/dos/MechW2/MECH2/MECH2.EXE",
+          "name": "the installed game from eXoDOS"
+        }
+      ],
+      "versions": [
+        {
+          "id": "gbl",
+          "label": "Ghost Bear's Legacy (DOSBox Staging)",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "emulator": "dosbox",
+          "opts": {
+            "dir": "MechW2",
+            "machine": "svga_s3",
+            "cycles": 130000,
+            "memory": 64,
+            "run": [
+              "imgmount d \"../../ROMs/dos/MechW2/cd/GBL.CUE\" -t cdrom",
+              "cd GBL",
+              "cls",
+              "GBL"
+            ]
+          },
+          "roms": [
+            {
+              "file": "../../ROMs/dos/MechW2/GBL/GBL.EXE",
+              "name": "the installed game from eXoDOS"
+            }
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "mechwarrior3",
+      "title": "MechWarrior 3",
+      "year": 1999,
+      "system": "mecha",
+      "exe": "PC/MechWarrior3/Mech3.exe",
+      "args": [],
+      "disc": "CD/MechWarrior 3 (USA).iso",
+      "version_label": "Windows (1.2, dgVoodoo, ZipperFixup)",
+      "url": "https://mech3.org/setup.php",
+      "roms": [
+        {
+          "file": "CD/MechWarrior 3 (USA).iso",
+          "what": "your MechWarrior 3 CD as an .iso"
+        }
+      ],
+      "ffb": "port",
+      "setup": {
+        "best": "HOTAS with pedals",
+        "also": "single stick, keyboard and mouse",
+        "uses": "stick, throttle, rudder to turn the torso",
+        "ffb": "in the game (I-Force), not checked here"
+      },
+      "note": "Patched to 1.2 as mech3.org's guide says. Its CD image is in Windows' drive while it runs."
+    },
+    {
+      "id": "recoil",
+      "title": "Recoil",
+      "year": 1999,
+      "system": "mecha",
+      "exe": "PC/Recoil/Recoil.exe",
+      "args": [],
+      "press": "&START",
+      "ini": {
+        "file": "settings.ini",
+        "section": "Settings",
+        "values": {
+          "Joystick": 1,
+          "FullScreenMode": 1
+        }
+      },
+      "version_label": "Recoil 1.0.9.2",
+      "url": "https://en.wikipedia.org/wiki/Recoil_(video_game)",
+      "setup": {
+        "best": "single stick",
+        "also": "gamepad, keyboard and mouse",
+        "uses": "stick to drive and turn, buttons to fire",
+        "ffb": "not known"
+      },
+      "note": "A hover tank, not a plane. The launcher presses START in its own window and turns its Joystick option on.",
+      "ffb": "none"
+    },
+    {
+      "id": "voot",
+      "title": "Virtual-On: Oratorio Tangram",
+      "year": 1999,
+      "system": "mecha",
+      "emulator": "flycast",
+      "rom": "Cyber Troopers - Virtual-On - Oratorio Tangram (USA)",
+      "opts": {
+        "controller": "twinstick"
+      },
+      "pad": {
+        "stick": "l",
+        "throttle": [
+          "ry-",
+          "ry+"
+        ],
+        "rudder": [
+          "rx-",
+          "rx+"
+        ],
+        "buttons": {
+          "fire": "l2",
+          "fire2": "r2",
+          "fire3": "l1",
+          "fire4": "r1"
+        }
+      },
+      "setup": {
+        "best": "HOSAS (two sticks)",
+        "uses": "two sticks, with a trigger and a turbo button each"
+      },
+      "libretro": [
+        "Sega_-_Dreamcast/Cyber Troopers - Virtual-On - Oratorio Tangram (USA)"
+      ],
+      "note": "Your two sticks come as Sega's Twin Stick: fire and 2nd weapon are the triggers, 3rd and 4th the turbo buttons.",
+      "versions": [
+        {
+          "id": "arcade",
+          "label": "Arcade (Supermodel)",
+          "emulator": "supermodel",
+          "rom": "von2",
+          "setup": {
+            "best": "HOSAS (two sticks)",
+            "uses": "two sticks, with a trigger and a turbo button each"
+          },
+          "ffb": "none",
+          "note": "Sega Model 3: the board checks itself for about two minutes on a black screen first. Its two sticks are set in Supermodel's own configuration."
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "virtualon",
+      "title": "Virtual-On: Cyber Troopers",
+      "year": 1996,
+      "system": "mecha",
+      "emulator": "ymir",
+      "rom": "Virtual On - Cyber Troopers (USA)",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions, six buttons"
+      },
+      "pad": {
+        "stick": "d"
+      },
+      "libretro": [
+        "Sega_-_Saturn/Virtual On - Cyber Troopers (USA)"
+      ],
+      "note": "As a control pad: Ymir has no Twin Stick. For two sticks, play Oratorio Tangram.",
+      "ffb": "none"
+    },
+    {
+      "id": "cybsled",
+      "title": "Cyber Sled",
+      "year": 1993,
+      "system": "mecha",
+      "emulator": "mame",
+      "rom": "cybsled",
+      "setup": {
+        "best": "HOSAS (two sticks)",
+        "uses": "two sticks, like a tank"
+      },
+      "libretro": [
+        "MAME/Cyber Sled (World)"
+      ],
+      "note": "Namco System 21.",
+      "ffb": "none"
+    },
+    {
+      "id": "zoe2",
+      "title": "Zone of the Enders: The 2nd Runner",
+      "year": 2003,
+      "system": "mecha",
+      "emulator": "pcsx2",
+      "rom": "Zone of the Enders - The 2nd Runner (USA)",
+      "setup": {
+        "best": "single stick or HOSAS",
+        "uses": "stick, second stick or throttle, six buttons"
+      },
+      "libretro": [
+        "Sony_-_PlayStation_2/Zone of the Enders - The 2nd Runner (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "acmoa",
+      "title": "Armored Core: Master of Arena",
+      "year": 1999,
+      "system": "mecha",
+      "setup": {
+        "best": "single stick or HOSAS",
+        "uses": "stick, second stick or throttle, six buttons"
+      },
+      "libretro": [
+        "Sony_-_PlayStation/Armored Core - Master of Arena (USA) (Disc 1)"
+      ],
+      "note": "Disc 2: in DuckStation, or chosen in the port's own launcher.",
+      "emulator": null,
+      "exe": "PC/ArmoredCoreMOA/build-release/Armored_Core_Master_of_Arena.exe",
+      "args": [
+        "--no-launcher",
+        "--bios",
+        "{launcher_dir}/ROMs/bios/scph1001.bin",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/Armored Core - Master of Arena (USA) (Disc 1)/Armored Core - Master of Arena (USA) (Disc 1).cue"
+      ],
+      "version_label": "Master of Arena recompiled (alexbeavs)",
+      "url": "https://github.com/alexbeavs-ps1-ports/armored-core-master-of-arena-recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../../ROMs/psx/Armored Core - Master of Arena (USA) (Disc 1)/Armored Core - Master of Arena (USA) (Disc 1).cue",
+          "what": "your disc as .bin and .cue"
+        },
+        {
+          "file": "../../../ROMs/bios/scph1001.bin",
+          "what": "PlayStation BIOS SCPH-1001"
+        }
+      ],
+      "versions": [
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "Armored Core - Master of Arena (USA)*",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": null,
+          "setup": {
+            "best": "single stick or HOSAS",
+            "uses": "stick, second stick or throttle, six buttons"
+          },
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "ac2core",
+      "title": "Armored Core 2",
+      "year": 2000,
+      "system": "mecha",
+      "emulator": "pcsx2",
+      "rom": "Armored Core 2 (*",
+      "setup": {
+        "best": "single stick or HOSAS",
+        "uses": "stick, second stick or throttle, six buttons"
+      },
+      "libretro": [
+        "Sony_-_PlayStation_2/Armored Core 2 (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "omegaboost",
+      "title": "Omega Boost",
+      "year": 1999,
+      "system": "mecha",
+      "emulator": "duckstation",
+      "rom": "Omega Boost*",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "pad": {
+        "stick": "ld"
+      },
+      "libretro": [
+        "Sony_-_PlayStation/Omega Boost (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "gundam0079",
+      "title": "Gundam Side Story 0079",
+      "year": 1999,
+      "system": "mecha",
+      "emulator": "flycast",
+      "rom": "Gundam Side Story 0079*",
+      "setup": {
+        "best": "single stick or HOSAS",
+        "uses": "stick, second stick or throttle, six buttons"
+      },
+      "libretro": [
+        "Sega_-_Dreamcast/Gundam Side Story 0079 - Rise from the Ashes (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "macrossm3",
+      "title": "Macross M3",
+      "year": 2001,
+      "system": "mecha",
+      "emulator": "flycast",
+      "rom": "Macross M3*",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sega_-_Dreamcast/Macross M3 (Japan)"
+      ],
+      "note": "In English by Netsui Ayahoshi (Comet Softworks); the spoken briefings stay in Japanese.",
+      "ffb": "none"
+    },
+    {
+      "id": "macrossvfx2",
+      "title": "Macross VF-X2",
+      "year": 1999,
+      "system": "mecha",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation/Macross VF-X2 (Japan)"
+      ],
+      "note": "In English: NXP1000's translation of briefings and menus. The port is work in progress.",
+      "emulator": null,
+      "exe": "PC/MacrossVFX2/Macross_VF_X2_Recompiled.exe",
+      "args": [
+        "--no-launcher",
+        "--disc",
+        "{launcher_dir}/ROMs/psx/Macross VF-X2 (Japan)/Macross VF-X2 (Japan).cue"
+      ],
+      "version_label": "Macross VF-X2 recompiled (Tzeentchnet)",
+      "url": "https://github.com/Tzeentchnet/Macross-VFX2-Recomp",
+      "pad": {
+        "stick": "ld"
+      },
+      "crt": {
+        "dll": "opengl32.dll",
+        "lines": 240
+      },
+      "roms": [
+        {
+          "file": "../../ROMs/psx/Macross VF-X2 (Japan)/Macross VF-X2 (Japan).cue",
+          "what": "Macross VF-X2 (Japan, SLPS-02237), .cue and 3 .bin"
+        }
+      ],
+      "versions": [
+        {
+          "id": "duckstation",
+          "label": "DuckStation",
+          "emulator": "duckstation",
+          "rom": "Macross VF-X2*",
+          "opts": {
+            "controller": "AnalogController"
+          },
+          "pad": {
+            "stick": "ld"
+          },
+          "axes": [
+            "x",
+            "y",
+            "throttle",
+            "rudder"
+          ],
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "macrossdyrl",
+      "title": "Macross: Do You Remember Love?",
+      "year": 1997,
+      "system": "mecha",
+      "emulator": "duckstation",
+      "rom": "*Ai Oboete*",
+      "setup": {
+        "best": "single stick",
+        "uses": "stick in eight directions"
+      },
+      "pad": {
+        "stick": "ld"
+      },
+      "libretro": [
+        "Sony_-_PlayStation/Chou Jikuu Yousai Macross - Ai Oboete Imasu ka (Japan) (Disc 1)",
+        "Sega_-_Saturn/Chou Jikuu Yousai Macross - Ai Oboete Imasu ka (Japan) (Disc 1)"
+      ],
+      "note": "A side-scrolling shooter, in English (fan translation); its films have no subtitles. Two discs: DuckStation's menu changes them.",
+      "versions": [
+        {
+          "id": "saturn",
+          "label": "Saturn, in Japanese (Ymir)",
+          "emulator": "ymir",
+          "rom": "*Ai Oboete*",
+          "setup": {
+            "best": "single stick",
+            "uses": "stick in eight directions"
+          },
+          "pad": {
+            "stick": "d"
+          },
+          "ffb": "none"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "battlecry",
+      "title": "Robotech: Battlecry",
+      "year": 2002,
+      "system": "mecha",
+      "emulator": "pcsx2",
+      "rom": "Robotech*Battlecry*",
+      "axes": [
+        "x",
+        "y",
+        "throttle",
+        "rudder"
+      ],
+      "libretro": [
+        "Sony_-_PlayStation_2/Robotech - Battlecry (USA)"
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "freespace",
+      "title": "Descent: FreeSpace",
+      "year": 1998,
+      "system": "space",
+      "link": "steam://rungameid/273600",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/273600/",
+      "setup": {
+        "best": "HOTAS",
+        "also": "single stick, keyboard",
+        "uses": "stick, throttle, rudder",
+        "ffb": "reported to work, not checked here"
+      },
+      "note": "If it misses your stick, choose it in its launcher's setup.",
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://4",
+          "url": "https://www.gog.com/en/game/freespace_expansion"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "freespace2",
+      "title": "FreeSpace 2",
+      "year": 1999,
+      "system": "space",
+      "link": "steam://rungameid/273620",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/273620/",
+      "setup": {
+        "best": "HOTAS",
+        "also": "single stick, keyboard",
+        "uses": "stick, throttle, rudder",
+        "ffb": "reported to work, not checked here"
+      },
+      "note": "If it misses your stick, choose it in its launcher's setup.",
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://5",
+          "url": "https://www.gog.com/en/game/freespace_2"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "descent3",
+      "title": "Descent 3",
+      "year": 1999,
+      "system": "space",
+      "link": "steam://rungameid/273590",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/273590/",
+      "setup": {
+        "best": "single stick with twist, or HOSAS",
+        "also": "HOTAS, keyboard and mouse",
+        "uses": "stick, throttle, rudder",
+        "ffb": "in its setup; one player couldn't turn it on"
+      },
+      "note": "Flying in all directions inside mines.",
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://1207658657",
+          "url": "https://www.gog.com/en/game/descent_3_expansion"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "iwar",
+      "title": "Independence War Deluxe",
+      "year": 1997,
+      "system": "space",
+      "link": "steam://rungameid/330590",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/330590/",
+      "setup": {
+        "best": "HOTAS",
+        "also": "single stick, keyboard",
+        "uses": "stick, throttle, rudder",
+        "ffb": "not known"
+      },
+      "note": "With real inertia: the ship keeps drifting when you turn.",
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://1207658865",
+          "url": "https://www.gog.com/en/game/independence_war_deluxe"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "xvt",
+      "title": "X-Wing vs. TIE Fighter",
+      "year": 1997,
+      "system": "space",
+      "link": "steam://rungameid/361690",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/361690/",
+      "setup": {
+        "needs": "a stick or a gamepad: it won't play without one",
+        "best": "single stick",
+        "also": "HOTAS, gamepad",
+        "uses": "stick, throttle, four buttons",
+        "ffb": "not known"
+      },
+      "note": "With the Balance of Power campaigns.",
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://1421404508",
+          "url": "https://www.gog.com/en/game/star_wars_xwing_vs_tie_fighter"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "xwa",
+      "title": "X-Wing Alliance",
+      "year": 1999,
+      "system": "space",
+      "link": "steam://rungameid/361670",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/361670/",
+      "setup": {
+        "needs": "a stick or a gamepad: it won't play without one",
+        "best": "single stick",
+        "also": "HOTAS, gamepad",
+        "uses": "stick, throttle, four buttons",
+        "ffb": "not known"
+      },
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://1421404763",
+          "url": "https://www.gog.com/en/game/star_wars_xwing_alliance"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "evochron",
+      "title": "Evochron Legacy SE",
+      "year": 2016,
+      "system": "space",
+      "link": "steam://rungameid/398170",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/398170/",
+      "setup": {
+        "best": "HOTAS or HOSAS, with pedals",
+        "also": "single stick, gamepad, mouse, keyboard",
+        "uses": "up to ten controllers at once",
+        "ffb": "not known"
+      },
+      "note": "On Steam only.",
+      "versions": [
+        {
+          "id": "app71000",
+          "label": "Evochron Mercenary (Steam)",
+          "link": "steam://rungameid/71000",
+          "url": "https://store.steampowered.com/app/71000/"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "mw5mercs",
+      "title": "MechWarrior 5: Mercenaries",
+      "year": 2019,
+      "system": "modern",
+      "link": "steam://rungameid/784080",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/784080/",
+      "setup": {
+        "best": "HOTAS",
+        "also": "single stick, gamepad, keyboard",
+        "uses": "stick, throttle, pedals",
+        "ffb": "none known"
+      },
+      "note": "A stick it doesn't know needs a HOTAS mapping file; players share those.",
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://2147483045",
+          "url": "https://www.gog.com/en/game/mechwarrior_5_mercenaries"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "mw5clans",
+      "title": "MechWarrior 5: Clans",
+      "year": 2024,
+      "system": "modern",
+      "link": "steam://rungameid/2000890",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/2000890/",
+      "setup": {
+        "best": "gamepad or mouse",
+        "also": "sticks, but players disagree on how well they work",
+        "uses": "see its settings",
+        "ffb": "none known"
+      },
+      "ffb": "none"
+    },
+    {
+      "id": "elite",
+      "title": "Elite Dangerous",
+      "year": 2014,
+      "system": "modern",
+      "link": "steam://rungameid/359320",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/359320/",
+      "setup": {
+        "best": "HOTAS or HOSAS, with pedals",
+        "also": "single stick, gamepad, keyboard, VR",
+        "uses": "every axis you have",
+        "ffb": "none known"
+      },
+      "ffb": "none"
+    },
+    {
+      "id": "everspace2",
+      "title": "Everspace 2",
+      "year": 2023,
+      "system": "modern",
+      "link": "steam://rungameid/1128920",
+      "version_label": "Steam",
+      "url": "https://store.steampowered.com/app/1128920/",
+      "setup": {
+        "best": "gamepad or HOTAS",
+        "also": "single stick, keyboard",
+        "uses": "stick, throttle, rudder",
+        "ffb": "none known"
+      },
+      "note": "Its settings have ready-made HOTAS presets.",
+      "versions": [
+        {
+          "id": "gog",
+          "label": "GOG",
+          "link": "gog://1205406003",
+          "url": "https://www.gog.com/en/game/everspace_2"
+        }
+      ],
+      "ffb": "none"
+    },
+    {
+      "id": "starcitizen",
+      "title": "Star Citizen",
+      "system": "modern",
+      "exe": "PC/StarCitizen/RSI Launcher/RSI Launcher.exe",
+      "args": [],
+      "version_label": "RSI Launcher",
+      "url": "https://robertsspaceindustries.com/download",
+      "setup": {
+        "best": "HOSAS or HOTAS, with pedals",
+        "also": "gamepad, keyboard",
+        "uses": "every axis you have",
+        "ffb": "none known"
+      },
+      "note": "Requires a local RSI Launcher and game files in PC/StarCitizen.",
+      "ffb": "none"
+    }
+  ]
+}

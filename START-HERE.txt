@@ -1,0 +1,19 @@
+ArcadeFlight
+============
+
+A fullscreen menu for flight, space and mech games. It is only the launcher: no games, ROMs, BIOS files, emulators
+or game pictures. You add your own.
+
+1. Put the ArcadeFlight folder anywhere you can write (not Program Files) and run ArcadeFlight.exe.
+2. Keyboard: arrows browse, Page Up / Page Down change system, Enter starts, Esc opens the Menu.
+   In a game, hold Esc for a second and a half to come back. (MAME leaves as soon as you press it.)
+3. Plug in what you fly with, then Menu > Set up controls: one stick, stick + throttle, or two sticks.
+   Pedals are optional. For a force feedback stick, also set Menu > Force feedback stick: yes.
+4. MAME goes in Emulators\MAME, its ROM sets (.zip or .7z) in ROMs\mame. Supermodel goes in Emulators\Supermodel,
+   Star Wars Trilogy in ROMs\model3. The PC ports go in PC. The other emulators go in
+   Emulators\<name> and their games in ROMs\<system>; the line under a game's name says what is missing and where
+   it goes.
+5. CRT filter: the emulators without one of their own use ReShade. Put ReShade64.dll and the folder Shaders with
+   CRT-Royale in Emulators\ReShade. Menu > CRT filter turns it off.
+
+When something goes wrong, launcher.log beside the exe says what happened.
